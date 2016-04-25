@@ -31,7 +31,7 @@ ooi需要libffi-devel环境，必须要添加第三方源才能安装，官方�
 vi /etc/yum.repos.d/rpmforge.repo  
 
 输入  
-`[rpmforge]  
+[rpmforge]  
 
 name = Red Hat Enterprise $releasever - RPMforge.net - dag  
 
