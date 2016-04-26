@@ -67,6 +67,9 @@ git clone https://github.com/acgx/ooi3.git
 
 /opt/python3.4.3/bin/pyvenv ooi3  
 
+cd ooi3  
+
+
 source bin/activate  
 
 pip install -U pip setuptools  
