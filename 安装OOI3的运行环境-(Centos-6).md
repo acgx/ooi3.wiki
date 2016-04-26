@@ -8,6 +8,11 @@ yum update
 yum groupinstall "Development Tools" "Development Libraries"  
 
 yum -y install readline-devel  
+yum install python-setuptools && easy_install pip  
+安装supervisor
+参考[官方文档][2] 安装  
+easy_install supervisor   
+
 
 yum -y install openssl-devel  
 
@@ -73,9 +78,7 @@ pip install -r requirements.txt
 参考[安装即可][1]
 
 
-安装supervisor
-参考[官方文档][2] 安装  
-easy_install supervisor  
+ 
 配置nginx配置  
 vi /etc/nginx/conf.d/ooi3.conf  
 
