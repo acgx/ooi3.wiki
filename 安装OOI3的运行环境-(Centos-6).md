@@ -32,29 +32,7 @@ cd Python-3.4.3
 make && make install  
 
 ooi需要libffi-devel环境，必须要添加第三方源才能安装，官方源安装不上  
-
-创建第三方源文件  
-
-vi /etc/yum.repos.d/rpmforge.repo  
-
-输入  
-[rpmforge]  
-name = Red Hat Enterprise $releasever - RPMforge.net - dag  
-mirrorlist = http://apt.sw.be/redhat/el5/en/mirrors-rpmforge  
-enabled = 1  
-protect = 0  
-gpgkey = file:///etc/pki/rpm-gpg/RPM-GPG-KEY-rpmforge-dag  
-gpgcheck = 1  
-
-加载GPG密匙  
-
-sudo rpm --import http://apt.sw.be/RPM-GPG-KEY.dag.txt  
-
-安装libffi-devel  
-
-sudo yum install libffi-devel  
-
-
+[参考这里安装libffi-devel](https://gist.github.com/rderoldan1/5920539)
 获取ooi3源代码  
 yum install git  
 
