@@ -32,7 +32,8 @@ cd Python-3.4.3
 make && make install  
 
 ooi需要libffi-devel环境，必须要添加第三方源才能安装，官方源安装不上  
-[参考这里安装libffi-devel](https://gist.github.com/rderoldan1/5920539)
+[参考这里安装libffi-devel](https://gist.github.com/rderoldan1/5920539)  
+
 获取ooi3源代码  
 yum install git  
 
