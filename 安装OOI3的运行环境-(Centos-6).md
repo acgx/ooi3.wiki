@@ -77,3 +77,4 @@ pip install -r requirements.txt
 
 参考[安装即可][1]
  [1]: https://gist.github.com/ifels/c8cfdfe249e27ffa9ba1
+ [2]: http://supervisord.org/installing.html
