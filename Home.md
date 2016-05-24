@@ -10,6 +10,8 @@
 
 以下内容可能对您安装、配置OOI3系统有所帮助：
 
+部署前提条件：一台日本IP的VPS或者服务器  
+
 [安装OOI3的运行环境 (Ubuntu 14.04)](https://github.com/acgx/ooi3/wiki/%E5%AE%89%E8%A3%85OOI3%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83-(Ubuntu-14.04))
 
 [配置OOI3 (Ubuntu 14.04)](https://github.com/acgx/ooi3/wiki/%E9%85%8D%E7%BD%AEOOI3-(Ubuntu-14.04))
