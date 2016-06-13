@@ -1,26 +1,26 @@
-建立supervisor的配置文件：
+build supervisor's config file：
 
     vim /etc/supervisor/conf.d/ooi3.conf
 
-文件内容如下：
+
 
     [program:ooi3]
     command=/srv/ooi3/bin/python3.4 /srv/ooi3/ooi.py
-    environment=OOI_SECRET_KEY="这里输入32个大小写英文字母和数字"
+    environment=OOI_SECRET_KEY="input 32 case letters and numbers"
     directory=/srv/ooi3
     autostart=true
     autorestart=true
     user=www-data
 
-建立nginx的配置文件
+build nginx config file
 
     vim /etc/nginx/sites-available/ooi3.conf
 
-文件内容如下：
+
 
     server {
       listen 80;
-      server_name 这里写你的域名;
+      server_name your domain;
     
       location = /favicon.ico {
         alias /srv/ooi3/static/img/favicon.ico;
@@ -55,18 +55,19 @@
       error_log /var/log/nginx/ooi3.error.log;
     }
 
-启用改配置文件：
+Enable config file：
 
     ln -s /etc/nginx/sites-available/ooi3.conf /etc/nginx/sites-enabled/
 
-启动supervisor和nginx服务：
+Enable supervisor and nginx service：
 
     service supervisor restart
     service nginx restart
 
-如果使用多台主机做集群的话，请务必确保各台机器上的OOI_SECRET_KEY是完全一致的。
+if you want build ooi Server Cluster,must be sure all of OOI_SECRET_KEY is identical  
 
-如果《艦隊これくしょん -艦これ》游戏进行了维护或进行了在线的hotfix，请重启ooi3以获取最新的api_start2内容：
+after kancolle aegis,you need restart ooi3 to get new api_start2:
+
 
     supervisorctl
     restart ooi3
