@@ -1,11 +1,11 @@
-配置nginx配置  
+build nginx config file  
 vi /etc/nginx/conf.d/ooi3.conf  
 
 > server {  
 
 >   listen 80;  
 
->   server_name 这里写你的域名;  
+>   server_name your domain;  
 
 
 >   location = /favicon.ico {  
@@ -64,14 +64,15 @@ vi /etc/nginx/conf.d/ooi3.conf
 
 > }  
 
-配置supervisor配置文件  
+build supervisor config file  
+ 
 vi /etc/supervisord.conf  
-在底部添加配置  
+add this on footer  
 > [program:ooi3]  
 
 > command=/srv/ooi3/bin/python3.4 /srv/ooi3/ooi.py  
 
-> environment=OOI_SECRET_KEY="这里输入32个大小写英文字母和数字"  
+> environment=OOI_SECRET_KEY="input 32 case letters and numbers"  
 
 > directory=/srv/ooi3  
 
@@ -81,9 +82,9 @@ vi /etc/supervisord.conf
 
 > user=root  
 
-启动supervisor  
+Enable supervisor  
 `supervisord -c /etc/supervisord.conf`  
 
-重启nginx  
+restart nginx  
 `/etc/init.d/nginx restart`  
   [2]: http://supervisord.org/installing.html
