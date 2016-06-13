@@ -1,6 +1,6 @@
 with many times test,there config can be run on Centos6/7.
 
-PS：we recommend you use[Ubuntu]  
+PS：we recommend you use [Ubuntu]  
 (https://github.com/acgx/ooi3/wiki/%E9%85%8D%E7%BD%AEOOI3-(Ubuntu-14.04))  
 
 yum update  
