@@ -11,7 +11,7 @@ yum -y install readline-devel
 
 yum install python-setuptools && easy_install pip  
 
-install supervisor
+yum install supervisor
 
 see[doc][2] install it  
 
