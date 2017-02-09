@@ -1,86 +1,62 @@
-build nginx config file  
-vi /etc/nginx/conf.d/ooi3.conf  
+Build nginx config file  
+vim /etc/nginx/conf.d/ooi3.conf  
 
-> server {  
+    server {
+        listen 80;
+        server_name your domain;
+    
+        location = /favicon.ico {
+        alias /srv/ooi3/static/img/favicon.ico;
+        }
+        location ^~ /static/ {
+        alias /srv/ooi3/static/;
+        }
+    
+        location ~ /kcs/resources/image/world/(.*)\.png$ {
+        proxy_connect_timeout 1m;
+        proxy_read_timeout 1m;
+        proxy_pass http://127.0.0.1:9999;
+        }
+        location /kcs/ {
+        proxy_pass http://203.104.209.102;
+        expires 1M;
+        }
+    
+        location / {
+        gzip_vary on;
+        gzip_proxied any;
+        gzip_types text/html text/plain text/javascript text/css application/javascript;
+    
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+        proxy_connect_timeout 1m;
+        proxy_read_timeout 1m;
+        proxy_pass http://127.0.0.1:9999;
+        }
+    
+        access_log /var/log/nginx/ooi3.access.log;
+        error_log /var/log/nginx/ooi3.error.log;
+        }
 
->   listen 80;  
-
->   server_name your domain;  
-
-
->   location = /favicon.ico {  
-
->     alias /srv/ooi3/static/img/favicon.ico;  
-
->   }  
-
->   location ^~ /static/ {  
-
->     alias /srv/ooi3/static/;  
-
->   }  
-
->   location ~ /kcs/resources/image/world/(.*)\.png$ {  
-
->     proxy_connect_timeout 1m;  
-
->     proxy_read_timeout 1m;  
-
->     proxy_pass http://127.0.0.1:9999;  
-
->   }  
-
->   location /kcs/ {  
-
->     proxy_pass http://203.104.209.102;  
-
->   }  
-
->   location / {  
-
->     gzip_vary on;  
-
->     gzip_proxied any;  
-
->     gzip_types text/html text/plain text/javascript text/css application/javascript;  
-
->     proxy_set_header Host $http_host;  
-
->     proxy_set_header X-Real-IP $remote_addr;  
-
->     proxy_set_header X-Scheme $scheme;  
-
->     proxy_connect_timeout 1m;  
-
->     proxy_read_timeout 1m;  
-
->     proxy_pass http://127.0.0.1:9999;  
-
->   }  
-
->   access_log /var/log/nginx/ooi3.access.log;  
-
->   error_log /var/log/nginx/ooi3.error.log;  
-
-> }  
-
-build supervisor config file  
+Build supervisor config file  
  
-vi /etc/supervisord.conf  
-add this on footer  
-> [program:ooi3]  
+vim /etc/supervisord.conf  
+Add this in the end  
 
-> command=/srv/ooi3/bin/python3.4 /srv/ooi3/ooi.py  
+    [program:ooi3]  
 
-> environment=OOI_SECRET_KEY="input 32 case letters and numbers"  
+    command=/srv/ooi3/bin/python3.4 /srv/ooi3/ooi.py  
 
-> directory=/srv/ooi3  
+    environment=OOI_SECRET_KEY="input 32 case letters and numbers"  
 
-> autostart=true  
+    directory=/srv/ooi3  
 
-> autorestart=true  
+    autostart=true  
 
-> user=root  
+    autorestart=true  
+
+    user=www-data  
 
 Enable supervisor  
 `supervisord -c /etc/supervisord.conf`  
