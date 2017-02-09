@@ -1,22 +1,18 @@
-build supervisor's config file：
+build Supervisor config file：
 
     vim /etc/supervisor/conf.d/ooi3.conf
-
-
-
+    
     [program:ooi3]
     command=/srv/ooi3/bin/python3.4 /srv/ooi3/ooi.py
-    environment=OOI_SECRET_KEY="input 32 case letters and numbers"
+    environment=OOI_SECRET_KEY="Input 32 case letters and numbers"
     directory=/srv/ooi3
     autostart=true
     autorestart=true
     user=www-data
 
-build nginx config file
+build Nginx config file
 
     vim /etc/nginx/sites-available/ooi3.conf
-
-
 
     server {
       listen 80;
@@ -36,6 +32,7 @@ build nginx config file
       }
       location /kcs/ {
         proxy_pass http://203.104.209.102;
+        expires 1M;
       }
     
       location / {
@@ -64,9 +61,9 @@ Enable supervisor and nginx service：
     service supervisor restart
     service nginx restart
 
-if you want build ooi Server Cluster,must be sure all of OOI_SECRET_KEY is identical  
+### If you want to create Cluster OOI Server,make sure all of OOI_SECRET_KEY is identical  
 
-after kancolle aegis,you need restart ooi3 to get new api_start2:
+### After kancolle aegis,you need restart ooi3 to get new api_start2:
 
 
     supervisorctl
