@@ -1,7 +1,9 @@
-with many times test,there config can be run on Centos6/7.
+This config can run with Centos6/7.
 
-PS：we recommend you use [Ubuntu]  
-(https://github.com/acgx/ooi3/wiki/%E9%85%8D%E7%BD%AEOOI3-(Ubuntu-14.04))  
+We recommend you use [Ubuntu]  
+(https://github.com/acgx/ooi3/wiki/installation-ooi3-on-Ubuntu-14.04)  
+
+***
 
 yum update  
 
@@ -11,11 +13,9 @@ yum -y install readline-devel
 
 yum install python-setuptools && easy_install pip  
 
-install supervisor
+Install Supervisor
 
-see[doc][2] install it  
-
-easy_install supervisor   
+See this [doc](http://supervisord.org/installing.html) install
 
 yum -y install openssl-devel  
 
@@ -32,10 +32,10 @@ cd Python-3.4.3
 make && make install  
 
 ooi need libffi-devel,so you need add third-party source,  
+
 [see this link to install libffi-devel](https://gist.github.com/rderoldan1/5920539)  
 
-get ooi3 source code  
-yum install git  
+yum install git 
 
 cd /srv  
 
@@ -45,15 +45,11 @@ git clone https://github.com/acgx/ooi3.git
 
 cd ooi3  
 
-
 source bin/activate  
 
 pip install -U pip setuptools  
 
 pip install -r requirements.txt  
 
-install nginx  
-
-see [this link to install][1]
+install nginx  (see [this link to install Nginx][1])
  [1]: https://gist.github.com/ifels/c8cfdfe249e27ffa9ba1
- [2]: http://supervisord.org/installing.html
