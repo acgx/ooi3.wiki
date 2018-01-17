@@ -1,4 +1,4 @@
-This config can run with Centos6/7.
+This config can be run with Centos6/7.
 
 We recommend you use [Ubuntu]  
 (https://github.com/acgx/ooi3/wiki/installation-ooi3-on-Ubuntu-14.04)  
